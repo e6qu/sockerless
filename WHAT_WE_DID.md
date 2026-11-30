@@ -4,6 +4,12 @@ Roadmap [PLAN.md](PLAN.md) - status [STATUS.md](STATUS.md) - resume [DO_NEXT.md]
 
 Detailed historical narrative lives in PR descriptions and `git log`. This file keeps the recent chain plus a compact history.
 
+## Cloud Map request protocol
+
+ECS and Lambda shared a Cloud Map client that selected AWS JSON 1.1 through
+the current AWS SDK. The configured service endpoint was independent of the
+protocol selection, and Cloud Map requests continued to use AWS SigV4.
+
 ## Dependency freshness
 
 The backend and dispatcher Go modules and the CI workflows adopted the

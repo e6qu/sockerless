@@ -17,11 +17,23 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/servicediscovery"
+	"github.com/aws/aws-sdk-go-v2/service/servicediscovery/schemas"
 	sdtypes "github.com/aws/aws-sdk-go-v2/service/servicediscovery/types"
+	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
 	"github.com/rs/zerolog"
 	"github.com/sockerless/api"
 	core "github.com/sockerless/backend-core"
 )
+
+// NewCloudMapClient selects the AWS JSON 1.1 protocol supported by Cloud Map.
+func NewCloudMapClient(cfg aws.Config, endpoint string) *servicediscovery.Client {
+	return servicediscovery.NewFromConfig(cfg, func(options *servicediscovery.Options) {
+		options.Protocol = awsjson.New11(schemas.Route53AutoNaming_v20170314)
+		if endpoint != "" {
+			options.BaseEndpoint = aws.String(endpoint)
+		}
+	})
+}
 
 // CloudMapDiscoveryConfig is the constructor arg.
 type CloudMapDiscoveryConfig struct {
