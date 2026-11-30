@@ -4,6 +4,13 @@ Roadmap [PLAN.md](PLAN.md) - status [STATUS.md](STATUS.md) - resume [DO_NEXT.md]
 
 Detailed historical narrative lives in PR descriptions and `git log`. This file keeps the recent chain plus a compact history.
 
+## Dependency freshness
+
+The backend and dispatcher Go modules and the CI workflows adopted the
+versions required by the dependency freshness check. The simulator release
+coordinates stayed pinned to the existing release while the AWS, Azure,
+Google Cloud, and Docker client dependencies were refreshed.
+
 ## Public registry manifest discovery
 
 The registry client used the same Docker and OCI media types for authentication

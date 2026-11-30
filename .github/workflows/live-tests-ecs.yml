@@ -60,7 +60,7 @@ jobs:
       AWS_REGION: ${{ inputs.region }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_LIVE_ROLE_ARN }}
           aws-region: ${{ inputs.region }}
@@ -93,11 +93,11 @@ jobs:
       SOCKERLESS_ECS_CPU_ARCHITECTURE: X86_64
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26'
           cache: true
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_LIVE_ROLE_ARN }}
           aws-region: ${{ inputs.region }}
@@ -119,11 +119,11 @@ jobs:
       GITHUB_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26'
           cache: true
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_LIVE_ROLE_ARN }}
           aws-region: ${{ inputs.region }}
@@ -144,11 +144,11 @@ jobs:
       GITLAB_RUNNER_TOKEN: ${{ secrets.AWS_LIVE_GITLAB_RUNNER_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.26'
           cache: true
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_LIVE_ROLE_ARN }}
           aws-region: ${{ inputs.region }}
@@ -180,7 +180,7 @@ jobs:
       AWS_REGION: ${{ inputs.region }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_LIVE_ROLE_ARN }}
           aws-region: ${{ inputs.region }}
