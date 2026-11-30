@@ -57,7 +57,7 @@ func newClientsFromConfig(cfg aws.Config) *AWSClients {
 		CodeBuild:        codebuild.NewFromConfig(cfg),
 		S3:               s3.NewFromConfig(cfg),
 		EFS:              efs.NewFromConfig(cfg),
-		ServiceDiscovery: servicediscovery.NewFromConfig(cfg),
+		ServiceDiscovery: awscommon.NewCloudMapClient(cfg, ""),
 		EC2:              ec2.NewFromConfig(cfg),
 	}
 }
@@ -70,7 +70,7 @@ func newClientsWithEndpoint(cfg aws.Config, endpoint string) *AWSClients {
 		CodeBuild:        codebuild.NewFromConfig(cfg, func(o *codebuild.Options) { o.BaseEndpoint = aws.String(endpoint) }),
 		S3:               s3.NewFromConfig(cfg, func(o *s3.Options) { o.BaseEndpoint = aws.String(endpoint) }),
 		EFS:              efs.NewFromConfig(cfg, func(o *efs.Options) { o.BaseEndpoint = aws.String(endpoint) }),
-		ServiceDiscovery: servicediscovery.NewFromConfig(cfg, func(o *servicediscovery.Options) { o.BaseEndpoint = aws.String(endpoint) }),
+		ServiceDiscovery: awscommon.NewCloudMapClient(cfg, endpoint),
 		EC2:              ec2.NewFromConfig(cfg, func(o *ec2.Options) { o.BaseEndpoint = aws.String(endpoint) }),
 	}
 }
