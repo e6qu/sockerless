@@ -4,6 +4,12 @@ Roadmap [PLAN.md](PLAN.md) - status [STATUS.md](STATUS.md) - resume [DO_NEXT.md]
 
 Detailed historical narrative lives in PR descriptions and `git log`. This file keeps the recent chain plus a compact history.
 
+## Public registry manifest discovery
+
+The registry client used the same Docker and OCI media types for authentication
+discovery and manifest retrieval. A live test fetched the Linux AMD64 config,
+manifest, and layers for a digest-pinned Alpine index from Google’s mirror.
+
 ## Lambda overlays through CodeBuild, Vite on Node (2026-10-11)
 
 The AWS Lambda backend ran the user's bare image whenever it had a custom

@@ -310,6 +310,7 @@ func getRegistryToken(rc registryConfig, basicAuth string) (string, error) {
 		return "", err
 	}
 	SetOCIHost(discover, rc.Registry)
+	discover.Header.Set("Accept", strings.Join(imageManifestMediaTypes, ", "))
 	resp, err := registryClient.Do(discover)
 	if err != nil {
 		return "", err
@@ -574,18 +575,18 @@ func selectPlatformManifest(manifests []manifestListItem, wantArch string) (dige
 	return digest, available
 }
 
+var imageManifestMediaTypes = []string{
+	"application/vnd.oci.image.index.v1+json",
+	"application/vnd.docker.distribution.manifest.list.v2+json",
+	"application/vnd.oci.image.manifest.v1+json",
+	"application/vnd.docker.distribution.manifest.v2+json",
+}
+
 // getManifestInfo resolves the image manifest to get config digest, layer info,
 // and manifest digest.
 func getManifestInfo(rc registryConfig, token string) (*manifestInfo, error) {
 	manifestURL := registryURL(rc, "manifests", rc.manifestReference())
-
-	// Try manifest list first (for multi-arch images)
-	body, mediaType, err := registryGet(manifestURL, rc.Registry, token, []string{
-		"application/vnd.oci.image.index.v1+json",
-		"application/vnd.docker.distribution.manifest.list.v2+json",
-		"application/vnd.oci.image.manifest.v1+json",
-		"application/vnd.docker.distribution.manifest.v2+json",
-	})
+	body, mediaType, err := registryGet(manifestURL, rc.Registry, token, imageManifestMediaTypes)
 	if err != nil {
 		return nil, err
 	}

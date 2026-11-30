@@ -10,6 +10,21 @@ import (
 	"github.com/sockerless/api"
 )
 
+func TestFetchPublicOCIIndexByDigest(t *testing.T) {
+	t.Setenv("SOCKERLESS_WORKLOAD_ARCH", "amd64")
+	const ref = "mirror.gcr.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+	metadata, err := FetchImageMetadata(ref)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if metadata.OS != "linux" || metadata.Architecture != "amd64" {
+		t.Fatalf("unexpected platform %s/%s", metadata.OS, metadata.Architecture)
+	}
+	if metadata.ConfigDigest == "" || metadata.ManifestDigest == "" || len(metadata.LayerBlobDigests) == 0 {
+		t.Fatal("the public registry did not supply the platform's config, manifest, and layers")
+	}
+}
+
 func TestSplitImageRefRegistry(t *testing.T) {
 	tests := []struct {
 		input    string
